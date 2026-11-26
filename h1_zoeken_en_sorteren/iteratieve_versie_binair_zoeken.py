@@ -1,26 +1,24 @@
-def zoek_binair(zoekltem, rij):
+def zoek_binair(zoekItem, rij):
     n = len(rij)
     l = 0
     r = n - 1
     
-    # Herhalen totdat slechts één element overblijft (l == r)[cite: 57]
+    # Herhalen totdat slechts één element overblijft (l == r)
     while l != r:
-        # Druk de linker- en rechtergrens af als eerste opdracht in de while-lus
         print(f"{l}, {r}")
-        
-        # Bepaal het midden[cite: 57]
+
         m = (l + r) // 2
-        
-        # Zoek verder in de rechter- of linkerhelft[cite: 57]
-        if rij[m] < zoekltem:
-            l = m + 1
-        else:
-            r = m
-            
-    # Controleer of het overgebleven element gelijk is aan het gezochte item[cite: 57]
-    if rij[l] == zoekltem:
-        index = l
-    else:
-        index = -1
-        
-    return index
+
+        if rij[m] < zoekItem: # het gezochte getal moet rechts liggen, dus  
+            l = m + 1         # schuift `l` voorbij `m`
+        else:                 # Anders zoeken we links verder of houden we `m`  
+            r = m             # als mogelijke eerste match.
+
+    if rij[l] == zoekItem:  # Gevonden? Dan geeft de functie de index terug. 
+        return l            # Anders geeft ze `-1` terug, wat betekent: niet
+    return -1               # gevonden.
+
+# testen
+if __name__ == "__main__":
+    index = zoek_binair(70, [0, 10, 20, 30, 40, 50, 60, 70, 80, 90])
+    print(f"index = {index}")
