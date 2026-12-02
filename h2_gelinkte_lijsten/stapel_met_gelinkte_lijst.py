@@ -12,7 +12,7 @@ class StackList:
         return self.t is None
 
     def push(self, data):
-        hulp = StackList.Knoop(data, self.t)
+        hulp = self.Knoop(data, self.t)
         self.t = hulp
 
     def peek(self):
@@ -20,7 +20,7 @@ class StackList:
 
     def pop(self):
         verwijderde_knoop = self.t
-        self.t = self.t.volgendewat
+        self.t = self.t.volgende
         return verwijderde_knoop.data
 
 # TESTEN
